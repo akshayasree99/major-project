@@ -256,3 +256,4 @@ AI_SERVICE_TOKEN=your_secret_token
 - **Role-Based Incident Authorization**: Only verified family members and on-duty police officers can enter live incident rooms.
 - **Idempotency Safeguard**: SOS requests enforce idempotency keys to eliminate accidental double-triggering.
 # major-project
+# major-project
