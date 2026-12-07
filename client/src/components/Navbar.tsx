@@ -3,10 +3,10 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { useSocket } from '../socket/socketContext';
 import { SafeHerBrandLogo, WomanPersonaIcon, PolicePersonaIcon, FamilyPersonaIcon, AdminPersonaIcon } from './BrandIcons';
-import { Map, LogOut, Menu, X, ChevronDown, User, Shield, Check, Loader2 } from 'lucide-react';
+import { Map, Menu, X, ChevronDown, User, Check, Loader2 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const { user, role, loading, logout, switchPersona } = useAuth();
+  const { role, loading, switchPersona } = useAuth();
   const { isConnected } = useSocket();
   const navigate = useNavigate();
   const location = useLocation();
@@ -24,11 +24,6 @@ export const Navbar: React.FC = () => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/login');
-  };
 
   const handlePersonaSelect = async (targetRole: 'WOMAN' | 'POLICE' | 'FAMILY' | 'ADMIN') => {
     setPersonaDropdownOpen(false);
@@ -111,8 +106,7 @@ export const Navbar: React.FC = () => {
           </Link>
 
           {/* Center: Primary Section Navigation */}
-          {user && (
-            <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
               <a
                 href="/"
                 onClick={(e) => handleNavClick(e, '/', 'WOMAN')}
@@ -177,8 +171,7 @@ export const Navbar: React.FC = () => {
                 <AdminPersonaIcon className="w-4 h-4 text-slate-500" />
                 Admin &amp; Simulation
               </a>
-            </nav>
-          )}
+          </nav>
 
           {/* Right: Persona Dropdown & Authentication */}
           <div className="hidden sm:flex items-center gap-3">
@@ -253,31 +246,6 @@ export const Navbar: React.FC = () => {
               )}
             </div>
 
-            {user ? (
-              <button
-                onClick={handleLogout}
-                className="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900 text-xs font-semibold transition flex items-center gap-1.5"
-                title="Sign Out"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Sign Out
-              </button>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link
-                  to="/login"
-                  className="px-3.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition shadow-sm"
-                >
-                  Sign In
-                </Link>
-                <Link
-                  to="/register"
-                  className="px-3.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
-                >
-                  Register
-                </Link>
-              </div>
-            )}
           </div>
 
           {/* Mobile menu toggle */}
