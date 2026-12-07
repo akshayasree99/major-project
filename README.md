@@ -255,3 +255,4 @@ AI_SERVICE_TOKEN=your_secret_token
 - **Privacy-Preserving Heatmap**: Historical incident points are aggregated into $275\text{m}$ spatial grid clusters, preventing reverse-lookup of victim residential addresses.
 - **Role-Based Incident Authorization**: Only verified family members and on-duty police officers can enter live incident rooms.
 - **Idempotency Safeguard**: SOS requests enforce idempotency keys to eliminate accidental double-triggering.
+# major-project
